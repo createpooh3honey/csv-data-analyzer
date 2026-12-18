@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My first app</title>
+</head>
+
+<body>
+<h1>My first app</h1>
+
+<h2>Upload csv file</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input
+                type="file"
+                name="file"
+                accept=".csv"
+                required
+        >
+
+        <button type="submit">
+            Analyze Data
+        </button>
+    </form>
+
+    {% if median is not none %}
+
+    <h2>Analysis Results</h2>
+
+    <p>Median : {{ median }}</p>
+    <p>Mean : {{ mean }}</p>
+    <h2>Histogram</h2>
+
+    <img
+            src="{{ url_for('static', filename=graph) }}"
+            alt="Histogram"
+            width="600"
+    >
+    {% endif %}
+
+</body>
+</html>
