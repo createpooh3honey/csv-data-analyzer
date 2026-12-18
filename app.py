@@ -8,7 +8,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import os
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.')
 @app.route('/', methods=['GET', 'POST'])
 def index():
     median = None
@@ -18,7 +18,7 @@ def index():
     if request.method == 'POST':
         uploaded_file = request.files['data.csv']
 
-        if uploaded_file and uploaded_file.endswith('.csv'):
+        if uploaded_file and uploaded_file.filename.endswith('.csv'):
             data_frame = pd.read_csv(
                 uploaded_file,
                 header = 4,
